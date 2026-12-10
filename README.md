@@ -28,3 +28,7 @@ The extension adds Anthropic's server-side `web_search` and `web_fetch` tools to
 npm install
 npm run check
 ```
+
+## Releases
+
+A push to `main` that passes the release checks creates a release, even for docs or CI changes. Features and breaking changes keep their usual version bumps; other changes get a patch release. Rapid pushes can be combined into one release.

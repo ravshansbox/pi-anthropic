@@ -8,6 +8,7 @@
         "releaseRules": [{ "type": "refactor", "release": "patch" }]
       }
     ],
+    "./.github/release-on-push.mjs",
     [
       "@semantic-release/release-notes-generator",
       {
