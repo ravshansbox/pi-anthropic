@@ -1,6 +1,5 @@
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
 import quota from './quota.ts';
-import { sanitizeSystem, type AnthropicSystem } from './sanitize-system.ts';
 import { webFetchTool } from './web-fetch.ts';
 import { webSearchTool } from './web-search.ts';
 
@@ -8,7 +7,6 @@ type AnthropicTool = { name: string; type?: string };
 
 type AnthropicPayload = {
   model?: string;
-  system?: AnthropicSystem;
   tools?: AnthropicTool[];
 };
 
@@ -30,7 +28,6 @@ export default function (pi: ExtensionAPI) {
 
     return {
       ...payload,
-      ...(payload.system === undefined ? {} : { system: sanitizeSystem(payload.system) }),
       tools: addWebTools(payload.tools),
     };
   });

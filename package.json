@@ -1,7 +1,7 @@
 {
   "name": "@ravshansbox/pi-anthropic",
   "version": "0.0.0",
-  "description": "Anthropic system prompt sanitiser extension for pi",
+  "description": "Anthropic web tools and quota display for pi",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -15,7 +15,7 @@
   "keywords": [
     "pi-package",
     "pi-extension",
-    "system-prompt"
+    "anthropic"
   ],
   "pi": {
     "extensions": [
@@ -44,7 +44,6 @@
   "files": [
     "index.ts",
     "quota.ts",
-    "sanitize-system.ts",
     "web-fetch.ts",
     "web-search.ts"
   ],

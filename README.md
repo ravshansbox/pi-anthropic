@@ -1,6 +1,6 @@
 # pi-anthropic
 
-Anthropic system prompt sanitiser extension for pi.
+Anthropic web tools and quota display for pi.
 
 ## Install
 
@@ -12,11 +12,7 @@ Add `-l` to install it in project settings.
 
 ## Usage
 
-Pi loads the extension from `./index.ts` and sanitises outgoing Anthropic system prompts for Claude models that use the Anthropic Messages API before the provider request is sent.
-
-For example, if a Claude request contains the known problematic documentation lines in the `system` text, the extension removes those lines while leaving the rest of the prompt unchanged.
-
-It also adds Anthropic's server-side `web_search` and `web_fetch` tools to Claude requests. A tool is skipped if the request already has a tool with the same name. Pi does not show or keep the search and fetch results; you only see Claude's reply.
+The extension adds Anthropic's server-side `web_search` and `web_fetch` tools to Claude requests that use the Anthropic Messages API. A tool is skipped if the request already has a tool with the same name. Pi does not show or keep the search and fetch results; you only see Claude's reply.
 
 `./quota.ts` shows the used Anthropic quota in the footer when the active model is from Anthropic and pi runs in the TUI, e.g. `7% 1h29m · 33% 4d` (5-hour window first, then 7-day window, each with time until reset).
 
