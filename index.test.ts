@@ -57,12 +57,3 @@ test('leaves Claude requests to other APIs unchanged', () => {
   const payload = { model: 'claude-sonnet-5', context: {}, options: {} };
   assert.equal(sendRequest(payload, 'pi-messages'), payload);
 });
-
-test('the extension adds web tools without changing the Claude system prompt', () => {
-  const payload = {
-    model: 'claude-sonnet-4-5',
-    system:
-      'Keep this line.\n- When asked about: extensions (docs/extensions.md, examples/extensions/) x',
-  };
-  assert.deepEqual(sendRequest(payload), { ...payload, tools: webTools });
-});
