@@ -25,8 +25,8 @@ The extension adds Anthropic's server-side `web_search` and `web_fetch` tools to
 ## Development
 
 ```bash
-npm install
-npm run check
+pnpm install
+pnpm run check
 ```
 
 ## Releases
