@@ -43,6 +43,7 @@
     "typescript": "^7.0.2"
   },
   "files": [
+    "deferred-web-calls.ts",
     "index.ts",
     "quota.ts",
     "web-fetch.ts",
