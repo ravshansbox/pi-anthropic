@@ -1,7 +1,7 @@
 {
   "name": "@ravshansbox/pi-anthropic",
   "version": "0.0.0",
-  "description": "Anthropic web tools and quota display for pi",
+  "description": "Anthropic web tools for pi",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.30.1",
@@ -44,7 +44,6 @@
   },
   "files": [
     "index.ts",
-    "quota.ts",
     "web-fetch.ts",
     "web-search.ts"
   ],

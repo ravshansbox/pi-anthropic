@@ -1,5 +1,4 @@
 import type { ExtensionAPI } from '@earendil-works/pi-coding-agent';
-import quota from './quota.ts';
 import { webFetchTool } from './web-fetch.ts';
 import { webSearchTool } from './web-search.ts';
 
@@ -18,7 +17,6 @@ function addWebTools(tools: AnthropicTool[] = []): AnthropicTool[] {
 }
 
 export default function (pi: ExtensionAPI) {
-  quota(pi);
   pi.on('before_provider_request', (event, ctx) => {
     if (ctx.model?.api !== 'anthropic-messages') return;
     const payload = event.payload as AnthropicPayload;
