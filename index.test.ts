@@ -93,6 +93,16 @@ function withTempDir(run: (root: string) => void): void {
   }
 }
 
+function withArgv(args: string[], run: () => void): void {
+  const original = process.argv;
+  process.argv = ['node', 'pi', ...args];
+  try {
+    run();
+  } finally {
+    process.argv = original;
+  }
+}
+
 test('adds the working directory CLAUDE.local.md after its context file', () => {
   withTempDir((root) => {
     writeFileSync(join(root, 'AGENTS.md'), 'project rules');
@@ -157,5 +167,34 @@ test('does not add CLAUDE.local.md twice when it is already a context file', () 
       { path: join(root, 'CLAUDE.local.md'), content: 'local rules' },
     ]);
     assert.deepEqual(result, [{ path: join(root, 'CLAUDE.local.md'), content: 'local rules' }]);
+  });
+});
+
+test('leaves context files unchanged when --no-context-files is passed', () => {
+  withTempDir((root) => {
+    writeFileSync(join(root, 'CLAUDE.local.md'), 'local rules');
+    withArgv(['--no-context-files'], () => {
+      assert.deepEqual(sendAgentStart(root), []);
+    });
+  });
+});
+
+test('leaves context files unchanged when -nc is passed', () => {
+  withTempDir((root) => {
+    writeFileSync(join(root, 'CLAUDE.local.md'), 'local rules');
+    withArgv(['-nc'], () => {
+      assert.deepEqual(sendAgentStart(root), []);
+    });
+  });
+});
+
+test('adds CLAUDE.local.md when -nc appears after --', () => {
+  withTempDir((root) => {
+    writeFileSync(join(root, 'CLAUDE.local.md'), 'local rules');
+    withArgv(['--', '-nc'], () => {
+      assert.deepEqual(sendAgentStart(root), [
+        { path: join(root, 'CLAUDE.local.md'), content: 'local rules' },
+      ]);
+    });
   });
 });

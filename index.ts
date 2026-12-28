@@ -21,6 +21,14 @@ function addWebTools(tools: AnthropicTool[] = []): AnthropicTool[] {
   return [...tools, ...webTools.filter((tool) => !names.has(tool.name))];
 }
 
+function contextFilesDisabled(args: readonly string[]): boolean {
+  for (const arg of args) {
+    if (arg === '--') return false;
+    if (arg === '--no-context-files' || arg === '-nc') return true;
+  }
+  return false;
+}
+
 function ancestorDirectories(cwd: string): string[] {
   const directories: string[] = [];
   let current = cwd;
@@ -88,6 +96,7 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on('before_agent_start', (event) => {
+    if (contextFilesDisabled(process.argv.slice(2))) return;
     const options = event.systemPromptOptions;
     options.contextFiles = addLocalContextFiles(
       options.contextFiles,
