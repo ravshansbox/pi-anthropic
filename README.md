@@ -1,6 +1,6 @@
 # pi-anthropic
 
-Anthropic extensions for pi.
+Anthropic extras for pi.
 
 ## Install
 

@@ -1,7 +1,7 @@
 {
   "name": "@ravshansbox/pi-anthropic",
   "version": "0.0.0",
-  "description": "Anthropic web tools for pi",
+  "description": "Anthropic extras for pi",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.30.1",
